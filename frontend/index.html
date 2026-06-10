@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudTrailGuard — Cloud Threat Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>🔍 CloudTrailGuard</h1>
+            <span class="subtitle">Cloud Threat Detection & Log Analysis</span>
+            <select id="scenario-select" onchange="analyzeScenario()">
+                <option value="">All Scenarios</option>
+            </select>
+            <button id="analyze-btn" onclick="analyzeScenario()">⚡ Analyze</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- KPI Cards -->
+        <section class="kpi-grid">
+            <div class="kpi-card kpi-critical">
+                <div class="kpi-value" id="kpi-total">--</div>
+                <div class="kpi-label">Total Alerts</div>
+            </div>
+            <div class="kpi-card" style="--accent-color: #ff4757;">
+                <div class="kpi-value kpi-crit-val" id="kpi-critical">--</div>
+                <div class="kpi-label">Critical</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value kpi-high-val" id="kpi-high">--</div>
+                <div class="kpi-label">High</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value kpi-med-val" id="kpi-medium">--</div>
+                <div class="kpi-label">Medium</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value" id="kpi-techniques">--</div>
+                <div class="kpi-label">ATT&CK Techniques</div>
+            </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-row">
+            <div class="chart-card">
+                <h3>Alert Timeline</h3>
+                <div id="chart-timeline"></div>
+            </div>
+            <div class="chart-card">
+                <h3>MITRE ATT&CK Techniques</h3>
+                <div id="chart-mitre"></div>
+            </div>
+        </section>
+
+        <!-- Attack Scenarios -->
+        <section class="scenarios-section">
+            <h3>Attack Scenarios</h3>
+            <div class="scenario-cards" id="scenario-cards"></div>
+        </section>
+
+        <!-- Alerts Table -->
+        <section class="findings-section">
+            <h3>Detection Alerts</h3>
+            <table class="findings-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Severity</th>
+                        <th>Rule</th>
+                        <th>MITRE Technique</th>
+                        <th>User</th>
+                        <th>Source IP</th>
+                        <th>Event</th>
+                    </tr>
+                </thead>
+                <tbody id="alerts-body"></tbody>
+            </table>
+        </section>
+
+        <!-- Alert Detail Modal -->
+        <div id="alert-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h3 id="modal-title"></h3>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>CloudTrailGuard — Cloud Threat Detection Engine | MITRE ATT&CK Cloud Matrix | Demo Mode</p>
+    </footer>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
